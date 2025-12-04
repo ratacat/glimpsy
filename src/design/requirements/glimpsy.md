@@ -254,6 +254,13 @@ Codebase Organization
 - Each module should have a single, clear purpose.
 - Use full JSDoc format for all functions, including @param, @returns, @throws, and @example where helpful.
 
+Security (Public Repository):
+- This is a public repository. Never commit API keys, secrets, or credentials.
+- Use environment variables (e.g., GEMINI_API_KEY) for sensitive configuration.
+- Add .env files to .gitignore; provide .env.example with placeholder values.
+- Review all commits before pushing to ensure no private data is included.
+- Configuration files (glimpsy.config) should document that api_key can be set via environment variable.
+
 Suggested structure:
 ```
 src/
