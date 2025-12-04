@@ -246,6 +246,42 @@ Dependencies
 - @google/genai: Official Google GenAI SDK for Gemini API (default model_processing provider).
 - commander: CLI argument parsing.
 
+Codebase Organization
+- Prioritize small, well-organized functions and modules.
+- Maximum file size: 500 lines. If a file approaches this limit, split into multiple files.
+- Group code by responsibility: separate modules for capture, model processing, CLI parsing, types, utilities.
+- Prefer pure functions where possible; isolate side effects (I/O, network) to dedicated modules.
+- Each module should have a single, clear purpose.
+- Use full JSDoc format for all functions, including @param, @returns, @throws, and @example where helpful.
+
+Suggested structure:
+```
+src/
+  cli.ts              # Entry point, argument parsing, orchestration
+  capture/
+    screencast.ts     # DevTools screencast capture logic
+    connection.ts     # Browser connection helpers
+  model/
+    gemini.ts         # Gemini API integration
+    prompt.ts         # Prompt construction
+    parse.ts          # Response parsing and validation
+  types/
+    index.ts          # Shared type definitions
+  utils/
+    sleep.ts          # Utility functions
+    config.ts         # Configuration loading
+  output/
+    json.ts           # JSON output formatting
+    human.ts          # Human-readable output formatting
+```
+
+Installation Goal
+- Primary goal: Users should be able to invoke `glimpsy` as a simple command, not `npx glimpsy` or `node dist/cli.js`.
+- Support global installation via `npm install -g glimpsy`.
+- Ensure the CLI is properly configured in package.json with `bin` field pointing to the compiled entry point.
+- Consider publishing to npm for easy installation.
+- Document platform-specific considerations (PATH configuration, permissions) in README.
+
 Configuration
 
 glimpsy.config file (JSON, optional):
